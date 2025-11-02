@@ -31,6 +31,7 @@ class PointHistoryEventListener(
             eventType = PointHistoryEventType.EARN,
             amount = event.amount,
             relatedId = event.earningId,
+            description = event.earningType.description,
         )
 
         pointHistoryRepository.save(pointHistory)
@@ -50,6 +51,7 @@ class PointHistoryEventListener(
             eventType = PointHistoryEventType.EARN_CANCEL,
             amount = event.cancelledAmount.negate(),
             relatedId = event.earningId,
+            description = "포인트 적립 취소",
         )
 
         pointHistoryRepository.save(pointHistory)
@@ -67,6 +69,7 @@ class PointHistoryEventListener(
             eventType = PointHistoryEventType.USE,
             amount = event.usedAmount.negate(),
             relatedId = event.usageId,
+            description = "포인트 사용",
         )
 
         pointHistoryRepository.save(pointHistory)
@@ -86,6 +89,7 @@ class PointHistoryEventListener(
             eventType = PointHistoryEventType.USE_CANCEL,
             amount = event.cancelledAmount,
             relatedId = event.cancelId,
+            description = "포인트 사용 취소",
         )
 
         pointHistoryRepository.save(pointHistory)

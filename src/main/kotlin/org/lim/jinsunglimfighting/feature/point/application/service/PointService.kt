@@ -298,22 +298,12 @@ class PointService(
                 // [Case 1] 만료됨: 포인트 적립 건 생성
                 // 만료된 적립금은 복원할 수 없으므로 새로운 적립 건 생성
                 // 사용 취소로 인한 포인트 복원은 포인트 정책에 상관 없이 새로 등록한다. (회원 별 최대 보유 포인트 제한, 1회 최대 적립 가능 포인트 제한 등은 적용되지 않음)
-                val pointEarning = PointEarning.create(
-                    memberId = pointUsage.memberId,
-                    earningType = PointEarningType.USAGE_CANCEL,
-                    amount = amountToRestore,
-                    expirationDateInput = null, // 만료일은 null로 설정하여 기본값(1년 후) 사용
-                )
-                val savedPointEarning = pointEarningRepository.save(pointEarning)
-
-                // 포인트 적립 이벤트 발행
-                eventPublisher.publishEvent(
-                    PointEarnedEvent(
-                        earningId = savedPointEarning.id,
-                        memberId = savedPointEarning.memberId,
-                        amount = savedPointEarning.originalAmount,
-                        earningType = savedPointEarning.earningType,
-                        earnedAt = savedPointEarning.earnedAt,
+                pointEarningRepository.save(
+                    PointEarning.create(
+                        memberId = pointUsage.memberId,
+                        earningType = PointEarningType.USAGE_CANCEL,
+                        amount = amountToRestore,
+                        expirationDateInput = null, // 만료일은 null로 설정하여 기본값(1년 후) 사용
                     ),
                 )
             } else {

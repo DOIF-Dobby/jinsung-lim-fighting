@@ -35,6 +35,9 @@ class PointHistory(
 
     @Column(nullable = false)
     val relatedId: Long,
+
+    @Column(nullable = false)
+    val description: String,
 ) : BaseEntity() {
 
     @Id
